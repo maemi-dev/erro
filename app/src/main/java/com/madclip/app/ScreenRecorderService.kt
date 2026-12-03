@@ -1,196 +1,73 @@
-                .setAudioFormat(fmt)
-                .setBufferSizeInBytes(max(minBuf, chunkFrames * 4) * 4)
-                .build()
-                .takeIf { it.state == AudioRecord.STATE_INITIALIZED }
-        } catch (e: Exception) {
-            null
-        }
+Skip to content
+Install GitHub Mobile for Android
+GitHub Mobile for Android
+madclip
+Repository navigation
+Code
+Issues
+Pull requests
+Build APK
+Update ScreenRecorderService.kt #10
+Annotations
+1 error and 10 warnings
+build
+failed 3 minutes ago in 1m 41s
+2s
+1s
+0s
+0s
+2s
+1m 29s
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:166:25 Variable expected
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:167:25 Unresolved reference: lastEvent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:167:35 Variable expected
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:169:9 Unresolved reference: ServiceCompat
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:169:38 'this' is not defined in this context
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:169:44 Unresolved reference: ServiceCompat
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:170:9 Unresolved reference: stopSelf
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:173:50 Unresolved reference: Notification
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:174:21 Unresolved reference: PendingIntent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:174:53 Unresolved reference: PendingIntent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:175:46 Unresolved reference: PendingIntent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:176:13 'this' is not defined in this context
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:176:25 Unresolved reference: Intent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:176:32 'this' is not defined in this context
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:176:38 Unresolved reference: ScreenRecorderService
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:178:20 Unresolved reference: PendingIntent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:179:13 'this' is not defined in this context
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:180:13 Unresolved reference: Intent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:180:20 'this' is not defined in this context
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:180:26 Unresolved reference: MainActivity
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:180:61 Unresolved reference: Intent
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:183:16 Unresolved reference: NotificationCompat
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:183:43 'this' is not defined in this context
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:183:49 Unresolved reference: CHANNEL_ID
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:184:27 Unresolved reference: R
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:189:26 Unresolved reference: NotificationCompat
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:190:43 Unresolved reference: CompatConstant
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:192:47 Unresolved reference: ACTION_SAVE_CLIP
+e: file:///home/runner/work/madclip/madclip/app/src/main/java/com/madclip/app/ScreenRecorderService.kt:193:40 Unresolved reference: ACTION_STOP
 
-        micRecord = if (hasMicPermission()) {
-            try {
-                val minBuf = AudioRecord.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-                AudioRecord(
-                    MediaRecorder.AudioSource.MIC, sampleRate,
-                    AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
-                    max(minBuf, chunkFrames * 2) * 4
-                ).takeIf { it.state == AudioRecord.STATE_INITIALIZED }
-            } catch (e: Exception) {
-                null
-            }
-        } else null
+> Task :app:mergeExtDexDebug
 
-        hasAudio = sysRecord != null || micRecord != null
-        if (!hasAudio) return
+FAILURE: Build failed with an exception.
 
-        val af = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, sampleRate, 2).apply {
-            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-            setInteger(MediaFormat.KEY_BIT_RATE, 128_000)
-            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, chunkFrames * 4)
-        }
-        val codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
-        codec.configure(af, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-        codec.start()
-        audioCodec = codec
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
 
-        sysRecord?.startRecording()
-        micRecord?.startRecording()
-    }
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
 
-    private fun audioLoop() {
-        val codec = audioCodec ?: return
-        val info = MediaCodec.BufferInfo()
-        val sysBuf = ShortArray(chunkFrames * 2)
-        val micBuf = ShortArray(chunkFrames)
-        val mixed = ShortArray(chunkFrames * 2)
-        val baseUs = System.nanoTime() / 1000
-        var framesTotal = 0L
-
-        try {
-            while (running) {
-                val sysN = sysRecord?.read(sysBuf, 0, sysBuf.size) ?: 0
-                val micN = micRecord?.read(micBuf, 0, micBuf.size) ?: 0
-                if (sysN <= 0 && micN <= 0) {
-                    Thread.sleep(20)
-                    continue
-                }
-                if (sysN < sysBuf.size) sysBuf.fill(0.toShort(), max(sysN, 0), sysBuf.size)
-                if (micN < micBuf.size) micBuf.fill(0.toShort(), max(micN, 0), micBuf.size)
-
-                val sv = systemVolume.value
-                val mv = micVolume.value
-                for (i in 0 until chunkFrames) {
-                    val m = micBuf[i] * mv
-                    val l = sysBuf[2 * i] * sv + m
-                    val r = sysBuf[2 * i + 1] * sv + m
-                    mixed[2 * i] = l.coerceIn(-32768f, 32767f).toInt().toShort()
-                    mixed[2 * i + 1] = r.coerceIn(-32768f, 32767f).toInt().toShort()
-                }
-
-                val inIdx = codec.dequeueInputBuffer(20_000)
-                if (inIdx >= 0) {
-                    val ib = codec.getInputBuffer(inIdx)!!
-                    ib.clear()
-                    ib.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(mixed)
-                    val pts = baseUs + framesTotal * 1_000_000L / sampleRate
-                    codec.queueInputBuffer(inIdx, 0, mixed.size * 2, pts, 0)
-                    framesTotal += chunkFrames
-                }
-                drainAudio(codec, info)
-            }
-        } catch (_: IllegalStateException) {
-        } catch (_: InterruptedException) {
-        }
-    }
-
-    private fun drainAudio(codec: MediaCodec, info: MediaCodec.BufferInfo) {
-        while (true) {
-            val idx = codec.dequeueOutputBuffer(info, 0)
-            when {
-                idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
-                    val f = codec.outputFormat
-                    audioFormat = f
-                    fullRecorder?.onAudioFormat(f)
-                }
-                idx >= 0 -> emit(false, codec, idx, info)
-                else -> return
-            }
-        }
-    }
-
-    private fun saveClip() {
-        val vf = videoFormat
-        if (!running || vf == null) {
-            toast("Inicie a gravação primeiro")
-            return
-        }
-        val snap = ring.snapshot(clipWindowSec.value * 1_000_000L)
-        if (snap == null) {
-            toast("Buffer ainda vazio, aguarde 1–2s")
-            return
-        }
-        val af = if (hasAudio) audioFormat else null
-        ioExecutor.execute {
-            val uri = writeClip(applicationContext, snap, vf, af)
-            if (uri != null) {
-                lastEvent.value = "Clipe salvo em Filmes/MadClip/Clips"
-                clipSaved.tryEmit(true)
-                toast("Clipe salvo ✓")
-            } else {
-                lastEvent.value = "Falha ao salvar o clipe"
-                toast("Falha ao salvar o clipe")
-            }
-        }
-    }
-
-    private fun toast(msg: String) {
-        mainHandler.post { Toast.makeText(applicationContext, msg, Toast.LENGTH_SHORT).show() }
-    }
-
-    @Synchronized
-    private fun stopCapture() {
-        val wasRunning = running
-        running = false
-
-        runCatching { projection?.unregisterCallback(projectionCallback) }
-        runCatching { audioThread?.join(500) }
-        runCatching { videoThread?.join(500) }
-        audioThread = null
-        videoThread = null
-
-        runCatching { virtualDisplay?.release() }
-        virtualDisplay = null
-        runCatching { projection?.stop() }
-        projection = null
-
-        videoCodec?.let { runCatching { it.stop() }; runCatching { it.release() } }
-        videoCodec = null
-        runCatching { inputSurface?.release() }
-        inputSurface = null
-
-        audioCodec?.let { runCatching { it.stop() }; runCatching { it.release() } }
-        audioCodec = null
-        sysRecord?.let { runCatching { it.stop() }; runCatching { it.release() } }
-        micRecord?.let { runCatching { it.stop() }; runCatching { it.release() } }
-        sysRecord = null
-        micRecord = null
-
-        fullRecorder?.stop()
-        fullRecorder = null
-
-        stopService(Intent(this, FloatingBubbleService::class.java))
-        runCatching { wakeLock?.takeIf { it.isHeld }?.release() }
-        wakeLock = null
-
-        ring.clear()
-        isRecording.value = false
-        bufferedSeconds.value = 0
-        if (wasRunning) lastEvent.value = "Gravação finalizada"
-
-        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        stopSelf()
-    }
-
-    private fun buildNotification(text: String): Notification {
-        val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        fun svc(action: String, code: Int) = PendingIntent.getService(
-            this, code, Intent(this, ScreenRecorderService::class.java).setAction(action), flags
-        )
-        val open = PendingIntent.getActivity(
-            this, 0,
-            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            flags
-        )
-        return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_madclip)
-            .setContentTitle("MadClip")
-            .setContentText(text)
-            .setOngoing(true)
-            .setOnlyAlertOnce(true)
-            .setCategory(NotificationCompat.CATEGORY_SERVICE)
-            .setForegroundServiceBehavior(CompatConstant.FOREGROUND_SERVICE_IMMEDIATE)
-            .setContentIntent(open)
-            .addAction(0, "Salvar clipe", svc(ACTION_SAVE_CLIP, 1))
-            .addAction(0, "Parar", svc(ACTION_STOP, 2))
-            .build()
-    }
-}
+BUILD FAILED in 1m 27s
+23 actionable tasks: 23 executed
+Error: Process completed with exit code 1.
+0s
+4s
+0s
+0s
+0s
